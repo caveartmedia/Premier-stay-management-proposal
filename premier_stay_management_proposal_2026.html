@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premier Stay Management — Website Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#F5F2EB; --surface:#EDEAE1; --surface2:#E4E0D5;
+  --ink:#1C1A16; --ink2:#5A5649; --ink3:#8C8779; --accent:#C4440A;
+  --green:#2A7A46; --green-bg:#EBF5EE; --blue:#185FA5; --blue-bg:#E6F1FB;
+  --amber:#854F0B; --amber-bg:#FAEEDA; --red-bg:#FCEBEB; --red:#791F1F;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.7;}
+.page{max-width:980px;margin:0 auto;padding:56px 40px 80px;}
+.display{font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:-0.01em;}
+.display em{font-style:italic;font-weight:300;color:var(--accent);}
+.h1{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:-0.01em;}
+.h2{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.02em;}
+.label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;}
+.body-text{font-size:12px;color:var(--ink2);line-height:1.8;}
+.accent-rule{border:none;border-bottom:3px solid var(--accent);margin:14px 0 24px;width:50px;}
+.thin-rule{border:none;border-bottom:1px solid var(--surface2);margin:40px 0;}
+.section-div{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);padding:24px 0 10px;display:flex;align-items:center;gap:12px;}
+.section-div::after{content:'';flex:1;height:1px;background:var(--surface2);}
+.doc-header{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:24px;border-bottom:1.5px solid var(--ink);margin-bottom:56px;}
+.doc-meta{text-align:right;font-size:11px;color:var(--ink3);line-height:1.9;}
+.doc-meta strong{color:var(--ink2);display:block;font-size:12px;margin-bottom:2px;}
+.cover-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-bottom:56px;}
+.cover-intro{font-size:14px;color:var(--ink2);line-height:1.75;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--surface2);}
+.meta-table{width:100%;font-size:12px;}
+.meta-table tr td{padding:5px 0;border-bottom:1px solid var(--surface2);}
+.meta-table tr:last-child td{border-bottom:none;}
+.meta-table td:first-child{color:var(--ink3);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;width:120px;}
+.meta-table td:last-child{color:var(--ink);font-weight:500;}
+.phase-block{border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:10px;}
+.phase-header{background:var(--ink);padding:16px 24px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;}
+.phase-num{font-size:11px;font-weight:500;color:#C4440A;border:1px solid #C4440A;padding:4px 10px;border-radius:3px;letter-spacing:0.06em;white-space:nowrap;}
+.phase-sub{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,242,235,0.45);margin-bottom:2px;}
+.phase-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#F5F2EB;text-transform:uppercase;letter-spacing:0.01em;}
+.phase-pill{background:rgba(255,255,255,0.1);color:#F5F2EB;font-size:11px;padding:5px 12px;border-radius:3px;white-space:nowrap;}
+.phase-body{display:grid;grid-template-columns:1fr 1fr;}
+.phase-left{padding:24px;border-right:1px solid var(--surface2);background:var(--surface);}
+.phase-right{padding:0;background:var(--bg);overflow:hidden;}
+.delivery-box{background:var(--surface2);border-radius:4px;padding:12px 14px;margin:14px 0 16px;}
+.delivery-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink3);margin-bottom:5px;}
+.delivery-text{font-size:12px;color:var(--ink);line-height:1.6;}
+.tl-pill{display:inline-block;background:var(--ink);color:#F5F2EB;font-size:11px;padding:5px 12px;border-radius:3px;}
+.phase-right-stack{padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:10px;}
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ink);border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin-bottom:40px;}
+.stat-cell{background:var(--surface);padding:16px 20px;text-align:center;}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:28px;line-height:1;margin-bottom:4px;}
+.stat-num.accent{color:var(--accent);}
+.stat-lbl{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);}
+.phase-pills{display:flex;flex-direction:column;gap:5px;}
+.phase-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border:0.5px solid var(--surface2);border-radius:4px;background:var(--surface);}
+.ph-tag{font-size:9px;font-weight:500;padding:2px 8px;border-radius:2px;white-space:nowrap;letter-spacing:0.06em;text-transform:uppercase;}
+.ph1{background:#C4440A;color:white;}
+.ph2{background:#5A4A9A;color:white;}
+.ph3{background:#1A6A3A;color:white;}
+.ph-text{font-size:11px;color:var(--ink2);}
+.flags-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--surface2);border:0.5px solid #C4440A;border-radius:4px;overflow:hidden;}
+.flag-header{background:var(--surface);padding:5px 10px;font-size:9px;text-transform:uppercase;letter-spacing:0.1em;color:#C4440A;border-bottom:0.5px solid var(--surface2);grid-column:1/-1;}
+.flag-cell{background:var(--surface);padding:5px 10px;display:flex;justify-content:space-between;font-size:11px;}
+.flag-label{color:var(--ink2);}
+.flag-val{color:#C4440A;font-weight:500;}
+.redacted-block{border:0.5px solid var(--surface2);border-radius:4px;overflow:hidden;}
+.redacted-header{background:var(--surface2);padding:6px 12px;display:flex;justify-content:space-between;align-items:center;}
+.redacted-lbl{font-size:9px;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink3);}
+.redacted-badge{font-size:9px;background:#FAEEDA;color:#633806;border-left:2px solid #854F0B;padding:2px 7px;border-radius:2px;font-weight:500;}
+.redacted-content{padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:var(--bg);}
+.r-row{display:flex;align-items:center;gap:5px;}
+.r-conn{font-size:10px;color:var(--ink3);}
+.r-node{height:14px;border-radius:2px;background:var(--surface2);}
+.r-node.dark{background:var(--surface2);opacity:0.8;}
+.r-i1{margin-left:12px;}
+.r-i2{margin-left:24px;}
+.redacted-footer{padding:7px 12px;border-top:0.5px solid var(--surface2);font-size:10px;color:var(--ink3);font-style:italic;background:var(--surface);}
+.obj-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--ink);border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin-top:24px;}
+.obj-card{background:var(--surface);padding:20px;}
+.obj-card:nth-child(even){background:var(--bg);}
+.obj-title{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--accent);line-height:1.2;text-transform:uppercase;letter-spacing:0.03em;}
+.obj-body{font-size:11px;color:var(--ink3);line-height:1.7;}
+.process-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--ink);border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin:24px 0;}
+.proc-cell{background:var(--surface);padding:14px 12px;text-align:center;}
+.proc-cell:nth-child(even){background:var(--bg);}
+.proc-num{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:0.01em;color:var(--accent);line-height:1;margin-bottom:6px;}
+.proc-name{font-size:9px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink2);line-height:1.4;margin-bottom:6px;}
+.proc-desc{font-size:9px;color:var(--ink3);line-height:1.5;}
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}
+.pm-list{list-style:none;}
+.pm-list li{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--surface2);font-size:12px;color:var(--ink2);}
+.pm-list li:last-child{border-bottom:none;}
+.pm-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px;}
+.gantt{width:100%;border-collapse:collapse;font-size:11px;}
+.gantt th{background:var(--ink);color:#F5F2EB;padding:8px 10px;font-weight:500;border-right:1px solid rgba(255,255,255,0.1);font-size:10px;text-align:center;}
+.gantt th:first-child{text-align:left;width:220px;}
+.gantt th.grp{text-align:center;letter-spacing:0.1em;text-transform:uppercase;font-size:9px;background:#2A2720;}
+.gantt td{padding:8px 10px;border-bottom:1px solid var(--surface2);border-right:1px solid var(--surface2);vertical-align:middle;}
+.gantt td:first-child{font-size:11px;color:var(--ink2);background:var(--surface);}
+.gantt tr:nth-child(even) td{background:var(--bg);}
+.gantt tr:nth-child(even) td:first-child{background:var(--surface);}
+.gantt-bar{height:10px;border-radius:2px;}
+.gantt tfoot td{background:var(--ink);color:#F5F2EB;padding:10px;font-weight:500;font-size:11px;border-right:1px solid rgba(255,255,255,0.1);}
+.budget-grid{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start;}
+.budget-table{width:100%;border-collapse:collapse;font-size:12px;}
+.budget-table td,.budget-table th{padding:8px 14px;border-bottom:1px solid var(--surface2);vertical-align:top;}
+.budget-table th{background:var(--ink);color:#F5F2EB;font-weight:500;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;border-bottom:none;}
+.budget-table tr:nth-child(even) td{background:var(--surface);}
+.budget-table .total-row td{background:var(--ink);color:#F5F2EB;font-weight:500;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;border-bottom:none;}
+.budget-table .total-row td:last-child{color:var(--accent);}
+.budget-table .sec-row td{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink3);background:var(--surface2);padding:5px 14px;}
+.price-big{font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;color:var(--accent);line-height:1;margin-bottom:4px;text-transform:uppercase;}
+.price-sub{font-size:11px;color:var(--ink3);margin-bottom:20px;}
+.terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ink);border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin-top:20px;}
+.term-cell{background:var(--surface);padding:14px 18px;}
+.term-cell:nth-child(even){background:var(--bg);}
+.term-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink3);margin-bottom:3px;}
+.term-val{font-size:13px;font-weight:500;color:var(--ink);font-family:'Space Grotesk',sans-serif;font-weight:600;}
+.sow-list{list-style:none;}
+.sow-list li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--surface2);font-size:13px;color:var(--ink2);}
+.sow-list li:last-child{border-bottom:none;}
+.sow-num{font-size:10px;color:var(--accent);font-weight:500;min-width:20px;margin-top:2px;}
+.roi-wrap{background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;margin-top:24px;}
+.roi-header{background:var(--ink);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;}
+.roi-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#F5F2EB;text-transform:uppercase;letter-spacing:0.01em;}
+.roi-sub{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,242,235,0.45);margin-bottom:2px;}
+.roi-body{padding:24px;}
+.roi-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px;}
+.roi-stat{background:var(--surface2);border-radius:4px;padding:14px;text-align:center;}
+.roi-stat-num{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:0.01em;line-height:1;margin-bottom:4px;color:var(--ink);}
+.roi-stat-num.accent{color:var(--accent);}
+.roi-stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink3);}
+.roi-controls{margin-bottom:20px;}
+.roi-control-row{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--surface2);}
+.roi-control-row:last-child{border-bottom:none;}
+.roi-ctrl-label{font-size:12px;color:var(--ink2);}
+.roi-ctrl-sub{font-size:10px;color:var(--ink3);margin-top:2px;}
+ input[type=range]{width:160px;accent-color:var(--accent);cursor:pointer;}
+.roi-ctrl-val{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:var(--ink);min-width:56px;text-align:right;}
+.roi-results{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ink);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:16px;}
+.roi-result{background:var(--surface);padding:16px 18px;}
+.roi-result.feat{background:var(--ink);}
+.roi-result-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink3);margin-bottom:6px;}
+.roi-result-lbl.feat{color:rgba(245,242,235,0.4);}
+.roi-result-num{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:28px;color:var(--ink);}
+.roi-result-num.feat{color:#F5F2EB;}
+.roi-result-num.green{color:var(--green);}
+.roi-result-note{font-size:11px;color:var(--ink3);margin-top:4px;line-height:1.5;}
+.roi-result-note.feat{color:rgba(245,242,235,0.35);}
+.payback-wrap{margin-bottom:16px;}
+.payback-hdr{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-bottom:6px;}
+.payback-track{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;}
+.payback-fill{height:100%;border-radius:3px;background:var(--green);transition:width 0.4s;}
+.payback-fill.warn{background:var(--amber);}
+.roi-breakdown{border:1px solid var(--surface2);border-radius:4px;overflow:hidden;margin-bottom:12px;}
+.roi-brow{display:grid;grid-template-columns:1fr auto;padding:8px 14px;border-bottom:1px solid var(--surface2);font-size:12px;}
+.roi-brow:last-child{border-bottom:none;background:var(--ink);}
+.roi-brow:nth-child(even){background:var(--surface);}
+.roi-blbl{color:var(--ink2);}
+.roi-blbl.tot{color:#F5F2EB;font-weight:500;}
+.roi-bval{font-weight:500;color:var(--ink);}
+.roi-bval.green{color:var(--green);}
+.roi-bval.tot{color:var(--accent);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;}
+.insight{border-radius:4px;padding:12px 16px;margin-bottom:8px;font-size:12px;line-height:1.7;border-left:3px solid;}
+.insight.blue{background:var(--blue-bg);border-color:var(--blue);color:#0C447C;}
+.insight.amber{background:var(--amber-bg);border-color:var(--amber);color:#633806;}
+.insight.green{background:var(--green-bg);border-color:var(--green);color:#1A5030;}
+.consid{list-style:none;margin-top:14px;}
+.consid li{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--surface2);font-size:12px;color:var(--ink2);}
+.consid li:last-child{border-bottom:none;}
+.consid-dash{color:var(--accent);flex-shrink:0;}
+.closing{background:var(--ink);border-radius:8px;padding:48px;text-align:center;margin-top:48px;}
+.closing-lbl{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,242,235,0.35);margin-bottom:10px;}
+.closing-title{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;color:#F5F2EB;line-height:1;text-transform:uppercase;letter-spacing:-0.01em;}
+.closing-title em{font-style:italic;font-weight:300;color:var(--accent);}
+.closing-div{width:40px;height:2px;background:var(--accent);margin:20px auto;}
+.closing-meta{font-size:12px;color:rgba(245,242,235,0.45);line-height:2;}
+.closing-meta strong{color:rgba(245,242,235,0.85);}
+.doc-footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--surface2);display:flex;justify-content:space-between;font-size:10px;color:var(--ink3);letter-spacing:0.06em;text-transform:uppercase;}
+.footer-brand{color:var(--accent);font-weight:500;}
+</style>
+</head>
+<body>
+<div class="page">
+<!-- DOC HEADER -->
+<div class="doc-header">
+  <div>
+    <div class="label">Website design &amp; development proposal</div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:0.01em;">Appear <em style="font-style:italic;font-weight:300;color:var(--accent);">Creative</em></div>
+  </div>
+  <div class="doc-meta">
+    <strong>Appear Creative</strong>
+    hayden@appearcreative.com<br>
+    +1 202 843 9861<br>
+    April 2026
+  </div>
+</div>
+<!-- COVER -->
+<div class="cover-grid">
+  <div>
+    <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;">Proposal #260408-WEBDS-PREMIERSTAY</div>
+    <div class="display">Premier Stay <em>Management</em></div>
+    <hr class="accent-rule">
+    <div class="display" style="font-size:30px;color:var(--ink2);font-weight:300;text-transform:uppercase;">Website design<br>&amp; development</div>
+  </div>
+  <div style="padding-top:8px;">
+    <p class="cover-intro">This document is a proposed solution for Vanessa Torres and Premier Stay Management: a phased website project designed to reposition the business around property management services, create a credible owner-facing presence, and support new client growth in Connecticut. Following approval of this proposed engagement, we will create a Statement of Work (SOW) which will act as a formal agreement between the client and Appear Creative.</p>
+    <table class="meta-table">
+      <tr><td>Proposal</td><td>260408-WEBDS-PREMIERSTAY</td></tr>
+      <tr><td>Client</td><td>Premier Stay Management</td></tr>
+      <tr><td>Attention</td><td>Vanessa Torres</td></tr>
+      <tr><td>Date issued</td><td>April 2026</td></tr>
+      <tr><td>Submitted by</td><td>Hayden Miller</td></tr>
+      <tr><td>Email</td><td>hayden@appearcreative.com</td></tr>
+      <tr><td>Phone</td><td>+1 202 843 9861</td></tr>
+    </table>
+  </div>
+</div>
+<hr class="thin-rule">
+<div class="section-div">Executive summary</div>
+<div class="h1" style="margin-bottom:8px;">The opportunity</div>
+<hr class="accent-rule">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+  <p class="body-text">Premier Stay Management is a solo-operated short-term rental property management business led by Vanessa Torres, who brings over 10 years of experience and currently manages three homes. The business is growing by referral, direct calls, and email — but the current website does not support that growth. It leads with bookings, not management services, creating a misleading first impression for the very people Vanessa needs to win: property owners.</p>
+  <p class="body-text">This proposal sets out a phased Wix Studio rebuild that starts with a focused authority landing page for Vanessa’s upcoming Connecticut property management event, then expands into a full owner-facing website with services, CMS-managed property listings, consultation booking, and SEO foundations. The result is a website that looks credible, explains the offer clearly, and turns owner interest into structured enquiries.</p>
+</div>
+<hr class="thin-rule">
+<div class="section-div">Project objectives</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:20px;align-items:start;">
+  <div>
+    <div class="h1" style="margin-bottom:8px;">What we are here to solve</div>
+    <hr class="accent-rule">
+    <p class="body-text">Every decision in this proposal is made against one primary objective: position Premier Stay Management as a credible, owner-facing property management business that can win new properties in Connecticut. The supporting objectives below flow directly from the discovery call and current site audit.</p>
+    <br>
+    <div style="background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:18px 20px;margin-top:4px;">
+      <div class="label" style="margin-bottom:8px;">Primary objective</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:300;color:var(--accent);line-height:1.4;text-transform:uppercase;letter-spacing:0.02em;">"Turn the website into a credibility and consultation tool for winning new property owners."</div>
+    </div>
+  </div>
+  <div>
+    <div class="obj-cards" style="margin-top:0;">
+      <div class="obj-card"><div class="obj-title">Establish a credible owner-facing presence</div><div class="obj-body">Replace the current booking-led first impression with a clear, professional service-led landing page Vanessa can confidently use at her April event and beyond.</div></div>
+      <div class="obj-card"><div class="obj-title">Convert owner interest into bookings</div><div class="obj-body">Use Wix Bookings and a structured CTA flow to turn ad hoc calls and emails into a clear consultation process for prospective owners.</div></div>
+      <div class="obj-card"><div class="obj-title">Use properties as proof, not product</div><div class="obj-body">Reposition managed homes as portfolio evidence of capability, linking outward to booking platforms rather than treating the website as a booking engine.</div></div>
+      <div class="obj-card"><div class="obj-title">Build for Connecticut market growth</div><div class="obj-body">Create a scalable page structure that supports service expansion, local visibility, and growth from 3 to 10+ managed properties over the next 12 months.</div></div>
+      <div class="obj-card"><div class="obj-title">Reflect Vanessa's solo operator advantage</div><div class="obj-body">Lean into direct personal involvement, responsiveness, and trust — advantages larger property management firms cannot easily replicate.</div></div>
+      <div class="obj-card"><div class="obj-title">Lay SEO and CMS foundations</div><div class="obj-body">Build the architecture needed for ongoing SEO, local content, and easy property updates without rebuilding the site later.</div></div>
+    </div>
+  </div>
+</div>
+<hr class="thin-rule">
+<div class="section-div">How we work — the process</div>
+<div class="h1" style="margin-bottom:8px;">Our six-phase approach</div>
+<hr class="accent-rule">
+<p class="body-text" style="margin-bottom:24px;">Every Appear Creative project follows the same structured process — from strategy and architecture through to launch and beyond. For Premier Stay Management, the landing page is built as the foundation of the wider site, avoiding duplication or rework as the project expands.</p>
+<div class="process-strip">
+  <div class="proc-cell"><div class="proc-num">01</div><div class="proc-name">Strategy & IA</div><div class="proc-desc">Audit, sitemap, positioning, page structure</div></div>
+  <div class="proc-cell"><div class="proc-num">02</div><div class="proc-name">UX design</div><div class="proc-desc">Wireframes for key pages and journeys</div></div>
+  <div class="proc-cell"><div class="proc-num">03</div><div class="proc-name">UI design</div><div class="proc-desc">Visual design, trust signals, layout polish</div></div>
+  <div class="proc-cell"><div class="proc-num">04</div><div class="proc-name">Beta build</div><div class="proc-desc">Wix Studio build, CMS, booking setup</div></div>
+  <div class="proc-cell"><div class="proc-num">05</div><div class="proc-name">Alpha & launch</div><div class="proc-desc">QA, content checks, go-live</div></div>
+  <div class="proc-cell"><div class="proc-num">06</div><div class="proc-name">Support</div><div class="proc-desc">SEO, training, ongoing refinements</div></div>
+</div>
+<div class="phase-block"><div class="phase-header"><span class="phase-num">Phase 01</span><div><div class="phase-sub">Information architecture</div><div class="phase-title">Strategy, audit &amp; sitemap</div></div><span class="phase-pill">Est. 2–3 days</span></div><div class="phase-body"><div class="phase-left"><p class="body-text">We begin by auditing the current website, identifying what content should be kept, refined, or removed, and restructuring the site around the real commercial goal: winning new property owners. This includes clarifying Vanessa’s positioning, page priorities, CTA strategy, and the split between owner enquiries and guest browsing.</p><p class="body-text" style="margin-top:10px;">For Premier Stay Management specifically, this means separating the business from software limitations, repositioning properties as proof of management capability, and mapping a phased site structure that can start lean and scale properly.</p><div class="delivery-box"><div class="delivery-label">Included in the engagement</div><div class="delivery-text">Annotated sitemap, landing page structure, full site IA, customer journey mapping, page consolidation decisions, CMS requirements, and CTA flow recommendations.</div></div><span class="tl-pill">Est. 2–3 days</span></div><div class="phase-right"><div class="phase-right-stack"><div class="stats-bar" style="margin-bottom:0;"><div class="stat-cell"><div class="stat-num">1</div><div class="stat-lbl">Launch-ready landing page</div></div><div class="stat-cell"><div class="stat-num">4</div><div class="stat-lbl">Core pages in Phase 2</div></div><div class="stat-cell"><div class="stat-num accent">3</div><div class="stat-lbl">Managed homes today</div></div><div class="stat-cell"><div class="stat-num accent">10+</div><div class="stat-lbl">12-month property goal</div></div></div><div class="phase-pills"><div class="phase-row"><span class="ph-tag ph1">Phase 1</span><span class="ph-text">Authority landing page for event and outreach</span></div><div class="phase-row"><span class="ph-tag ph2">Phase 2</span><span class="ph-text">Full website expansion with CMS and booking flow</span></div><div class="phase-row"><span class="ph-tag ph3">Phase 3</span><span class="ph-text">SEO, local growth content, and visibility strategy</span></div></div><div class="flags-grid"><div class="flag-header">Planning flags</div><div class="flag-cell"><span class="flag-label">Primary audience</span><span class="flag-val">Property owners</span></div><div class="flag-cell"><span class="flag-label">Secondary audience</span><span class="flag-val">Past / browsing guests</span></div><div class="flag-cell"><span class="flag-label">Primary market</span><span class="flag-val">Connecticut</span></div><div class="flag-cell"><span class="flag-label">Platform</span><span class="flag-val">Wix Studio</span></div><div class="flag-cell"><span class="flag-label">Consultation flow</span><span class="flag-val">Wix Bookings</span></div><div class="flag-cell"><span class="flag-label">Property system</span><span class="flag-val">Simple CMS</span></div></div><div class="redacted-block"><div class="redacted-header"><span class="redacted-lbl">Annotated sitemap — Phase 01 deliverable</span><span class="redacted-badge">Shared on signing</span></div><div class="redacted-content"><div class="r-row"><div class="r-node dark" style="width:90px;"></div></div><div class="r-row r-i1"><span class="r-conn">├─</span><div class="r-node" style="width:95px;"></div></div><div class="r-row r-i2"><span class="r-conn">├─</span><div class="r-node" style="width:80px;"></div></div><div class="r-row r-i2"><span class="r-conn">└─</span><div class="r-node" style="width:65px;"></div></div><div class="r-row r-i1"><span class="r-conn">├─</span><div class="r-node" style="width:88px;"></div></div><div class="r-row r-i1"><span class="r-conn">├─</span><div class="r-node" style="width:75px;"></div></div><div class="r-row r-i2"><span class="r-conn">└─</span><div class="r-node" style="width:60px;"></div></div><div class="r-row r-i1"><span class="r-conn">└─</span><div class="r-node" style="width:70px;"></div></div></div><div class="redacted-footer">Full sitemap and page map shared upon agreement to proceed.</div></div></div></div></div></div>
+<div class="phase-block"><div class="phase-header"><span class="phase-num">Phase 02</span><div><div class="phase-sub">UX user experience design</div><div class="phase-title">Wireframes</div></div><span class="phase-pill">Est. 2–3 days</span></div><div class="phase-body"><div class="phase-left"><p class="body-text">The wireframing stage creates the functional blueprint for the landing page and future site expansion. We map where messaging should sit, how properties should be introduced, where trust is built, and how consultation actions are triggered without overcomplicating the flow.</p><p class="body-text" style="margin-top:10px;">For Vanessa, this is where we solve the biggest current issue: making the website immediately read as a property management business rather than a booking destination.</p><div class="delivery-box"><div class="delivery-label">Included in the engagement</div><div class="delivery-text">Wireframes for the landing page and key Phase 2 templates: Home, Services, Properties, About, and Contact / Consultation.</div></div><span class="tl-pill">Est. 2–3 days</span></div><div class="phase-right"><div style="height:100%;padding:18px;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:10px;"><div style="background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:14px;"><div class="label">Primary journey</div><div class="body-text">Owner lands → understands services → sees proof → books consultation</div></div><div style="background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:14px;"><div class="label">Secondary journey</div><div class="body-text">Guest lands → browses properties → clicks out to booking platform</div></div><div style="background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:14px;"><div class="label">Content priority</div><div class="body-text">Positioning, services, managed homes, reviews, Vanessa bio, CTA</div></div></div></div></div></div>
+<div class="phase-block"><div class="phase-header"><span class="phase-num">Phase 03</span><div><div class="phase-sub">UI visual design</div><div class="phase-title">Visual design &amp; brand polish</div></div><span class="phase-pill">Est. 3–4 days</span></div><div class="phase-body"><div class="phase-left"><p class="body-text">Once the structure is approved, we design the site visually using a clean, neutral direction that reflects professionalism, trust, and personal service. The goal is not to overdesign — it is to make Vanessa and the business feel credible, clear, and easy to contact.</p><p class="body-text" style="margin-top:10px;">We also refine how her current simple logo behaves in context and ensure property imagery supports the service message rather than overwhelming it.</p><div class="delivery-box"><div class="delivery-label">Included in the engagement</div><div class="delivery-text">Landing page visual design, page-level design direction for full site rollout, trust-led layout styling, typography and CTA treatment, and light logo/context refinement.</div></div><span class="tl-pill">Est. 3–4 days</span></div><div class="phase-right"><div style="height:100%;padding:18px;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div style="background:var(--surface);border-radius:6px;border:1px solid var(--surface2);min-height:90px;"></div><div style="background:var(--surface2);border-radius:6px;border:1px solid var(--surface2);min-height:90px;"></div><div style="background:var(--surface2);border-radius:6px;border:1px solid var(--surface2);min-height:90px;"></div><div style="background:var(--surface);border-radius:6px;border:1px solid var(--surface2);min-height:90px;"></div></div></div></div></div>
+<div class="phase-block"><div class="phase-header"><span class="phase-num">Phase 04</span><div><div class="phase-sub">Website development</div><div class="phase-title">Beta build</div></div><span class="phase-pill">Est. 5–7 days</span></div><div class="phase-body"><div class="phase-left"><p class="body-text">The approved designs are then built in Wix Studio. Phase 1 focuses on launching the authority landing page quickly for Vanessa’s event, while building it in a way that seamlessly expands into the full site afterwards. This includes the base property CMS structure, consultation booking setup, forms, and outbound property links.</p><p class="body-text" style="margin-top:10px;">We also prepare the technical groundwork for SEO and future Wix Hotels exploration if that becomes the right fit later.</p><div class="delivery-box"><div class="delivery-label">Included in the engagement</div><div class="delivery-text">Wix Studio build, mobile optimisation, simple CMS setup for properties, Wix Bookings setup for consultations, contact forms, SEO basics, and launch-ready testing.</div></div><span class="tl-pill">Est. 5–7 days</span></div><div class="phase-right"><div style="height:100%;padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:10px;"><div style="background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:14px;"><div class="label">Included features</div><div class="body-text">Wix Bookings, Gmail-connected calendar, property CMS, outbound listing links, responsive layouts, SEO page settings.</div></div><div style="background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:14px;"><div class="label">Future-ready</div><div class="body-text">Wix Hotels exploration, expanded SEO pages, richer property templates, and ongoing local growth work.</div></div></div></div></div></div>
+<div class="phase-block"><div class="phase-header"><span class="phase-num">Phase 05</span><div><div class="phase-sub">Final QA &amp; rollout</div><div class="phase-title">Alpha &amp; launch</div></div><span class="phase-pill">Est. 2–3 days</span></div><div class="phase-body"><div class="phase-left"><p class="body-text">Before launch we complete final QA, content checks, mobile testing, CTA checks, and booking flow validation. Once approved, the site is published and prepared for live use in Vanessa’s outreach, referral conversations, and owner acquisition activity.</p><div class="delivery-box"><div class="delivery-label">Included in the engagement</div><div class="delivery-text">Launch QA, final edits, domain connection support, analytics connection if needed, and live deployment assistance.</div></div><span class="tl-pill">Est. 2–3 days</span></div><div class="phase-right"><div style="height:100%;padding:18px;background:var(--bg);display:flex;align-items:center;justify-content:center;"><div style="background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:18px 22px;max-width:280px;text-align:center;"><div class="label">Launch outcome</div><div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;margin-bottom:8px;">A professional owner-facing site</div><div class="body-text">Ready to support event handouts, referrals, and direct consultation enquiries.</div></div></div></div></div></div>
+<div class="phase-block"><div class="phase-header"><span class="phase-num">Phase 06</span><div><div class="phase-sub">Optional website support services</div><div class="phase-title">Launch &amp; beyond</div></div><span class="phase-pill" style="background:rgba(196,68,10,0.3);">Optional</span></div><div class="phase-body"><div class="phase-left"><p class="body-text">Following launch, Appear Creative can support the next stage of growth through optional services that improve visibility, lead generation, content quality, and long-term site performance. These can be scoped as required.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;"><div style="background:var(--surface2);padding:7px 10px;border-radius:3px;font-size:11px;color:var(--ink2);">— Copywriting refinement</div><div style="background:var(--surface2);padding:7px 10px;border-radius:3px;font-size:11px;color:var(--ink2);">— Connecticut SEO pages</div><div style="background:var(--surface2);padding:7px 10px;border-radius:3px;font-size:11px;color:var(--ink2);">— Google Business support</div><div style="background:var(--surface2);padding:7px 10px;border-radius:3px;font-size:11px;color:var(--ink2);">— Wix Hotels exploration</div><div style="background:var(--surface2);padding:7px 10px;border-radius:3px;font-size:11px;color:var(--ink2);">— CMS training</div><div style="background:var(--surface2);padding:7px 10px;border-radius:3px;font-size:11px;color:var(--ink2);">— Ongoing website maintenance</div><div style="background:var(--surface2);padding:7px 10px;border-radius:3px;font-size:11px;color:var(--ink2);">— Local content strategy</div><div style="background:var(--surface2);padding:7px 10px;border-radius:3px;font-size:11px;color:var(--ink2);">— Performance and conversion reviews</div><div style="background:var(--surface2);padding:7px 10px;border-radius:3px;font-size:11px;color:var(--ink2);">— Additional service pages</div><div style="background:var(--surface2);padding:7px 10px;border-radius:3px;font-size:11px;color:var(--ink2);">— Ongoing SEO optimisation</div></div></div><div class="phase-right"><div style="height:100%;padding:18px;background:var(--bg);display:flex;align-items:center;justify-content:center;"><div style="background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:18px 22px;max-width:300px;"><div class="label">Growth priority</div><div class="body-text">Phase 3 focuses on building local visibility and increasing the number of qualified owner enquiries coming through the site over time.</div></div></div></div></div></div>
+<hr class="thin-rule">
+<div class="section-div">Project management</div>
+<div class="pm-grid"><div><div class="h1" style="margin-bottom:8px;">Full transparency, always</div><hr class="accent-rule"><p class="body-text" style="margin-bottom:20px;">All projects are managed in one central location ensuring total visibility throughout. Agency and client teams have access to the same project management tool from day one. No chasing emails, no wondering what stage things are at.</p><p class="body-text">During the kickoff we define priorities, review any content gaps, and keep feedback moving quickly so the phased rollout stays on track.</p></div><div style="background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:20px 22px;"><div class="label" style="margin-bottom:12px;">What you get</div><ul class="pm-list"><li><div class="pm-dot"></div>Real-time communication between client and agency</li><li><div class="pm-dot"></div>Live progress tracking across all phases</li><li><div class="pm-dot"></div>Milestone scheduling with clear delivery dates</li><li><div class="pm-dot"></div>Structured feedback and approval process</li><li><div class="pm-dot"></div>Central storage for links, copy and imagery</li><li><div class="pm-dot"></div>Fast-turnaround workflow for tight launch windows</li><li><div class="pm-dot"></div>Single source of truth for scope decisions</li><li><div class="pm-dot"></div>Client visibility from start to launch</li></ul></div></div>
+<hr class="thin-rule">
+<div class="section-div">Estimated project duration</div>
+<div class="h1" style="margin-bottom:8px;">Project timeline</div>
+<hr class="accent-rule">
+<p class="body-text" style="margin-bottom:24px;">Timeline estimates depend on same-day or next-day feedback and timely delivery of copy, imagery and access. The landing page can be prioritised first for speed, then expanded into the wider site without rework.</p>
+<table class="gantt"><thead><tr><th rowspan="2" style="text-align:left;vertical-align:bottom;">Phase</th><th colspan="3" class="grp" style="background:#185FA5;">Research &amp; design</th><th colspan="3" class="grp" style="background:#2A7A46;">Build &amp; launch</th></tr><tr><th>3 days</th><th>3 days</th><th>4 days</th><th>5 days</th><th>3 days</th><th>5 days</th></tr></thead><tbody><tr><td>Phase 01: Strategy &amp; IA — est. 2–3 days</td><td><div class="gantt-bar" style="width:100%;background:#185FA5;"></div></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Phase 02: UX wireframes — est. 2–3 days</td><td></td><td><div class="gantt-bar" style="width:100%;background:#185FA5;"></div></td><td></td><td></td><td></td><td></td></tr><tr><td>Phase 03: UI visual design — est. 3–4 days</td><td></td><td></td><td><div class="gantt-bar" style="width:100%;background:#185FA5;"></div></td><td></td><td></td><td></td></tr><tr><td>Phase 04: Beta build — est. 5–7 days</td><td></td><td></td><td></td><td><div class="gantt-bar" style="width:100%;background:#2A7A46;"></div></td><td><div class="gantt-bar" style="width:100%;background:#2A7A46;"></div></td><td></td></tr><tr><td>Phase 05: Alpha &amp; launch — est. 2–3 days</td><td></td><td></td><td></td><td></td><td></td><td><div class="gantt-bar" style="width:100%;background:#2A7A46;"></div></td></tr></tbody><tfoot><tr><td colspan="4" style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;">Estimated project duration</td><td colspan="3" style="text-align:right;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;color:var(--accent);">4–6 weeks inc. buffer</td></tr></tfoot></table>
+<div style="margin-top:12px;display:flex;gap:16px;font-size:11px;color:var(--ink3);"><span style="display:flex;align-items:center;gap:6px;"><span style="display:inline-block;width:12px;height:8px;background:#185FA5;border-radius:2px;"></span>Research &amp; design</span><span style="display:flex;align-items:center;gap:6px;"><span style="display:inline-block;width:12px;height:8px;background:#2A7A46;border-radius:2px;"></span>Build &amp; launch</span></div>
+<hr class="thin-rule">
+<div class="section-div">Investment</div>
+<div class="budget-grid"><div><div class="h1" style="margin-bottom:8px;">Project pricing</div><hr class="accent-rule"><p class="body-text" style="margin-bottom:20px;">A fixed-price engagement covering the phased Wix Studio website project: strategy, design, landing page launch, full site expansion, consultation booking setup, and property CMS foundations. Ongoing SEO and advanced platform expansion can be scoped separately once the core site is live.</p><div class="price-big">$3,000</div><div class="price-sub">USD — quoted project investment</div><div class="label" style="margin-bottom:10px;">Additional considerations</div><ul class="consid"><li><span class="consid-dash">—</span>Wix plan and connected apps are client responsibility.</li><li><span class="consid-dash">—</span>Landing page is built as the foundation of the full site.</li><li><span class="consid-dash">—</span>Wix Hotels is exploratory and not included unless later confirmed.</li><li><span class="consid-dash">—</span>SEO foundation is included; ongoing SEO strategy is separate.</li><li><span class="consid-dash">—</span>14 days of post-launch support included.</li></ul></div><div><table class="budget-table"><thead><tr><th>Deliverable</th><th style="text-align:right;width:110px;">Detail</th></tr></thead><tbody><tr class="sec-row"><td colspan="2">Strategy &amp; architecture</td></tr><tr><td>Discovery synthesis + positioning</td><td style="text-align:right;">Included</td></tr><tr><td>Sitemap, IA and page priorities</td><td style="text-align:right;">Included</td></tr><tr><td>Customer journeys + CTA flow</td><td style="text-align:right;">Included</td></tr><tr class="sec-row"><td colspan="2">Design</td></tr><tr><td>Landing page wireframe + visual design</td><td style="text-align:right;">Included</td></tr><tr><td>Full site design direction</td><td style="text-align:right;">Included</td></tr><tr><td>Light logo/context refinement</td><td style="text-align:right;">Included</td></tr><tr class="sec-row"><td colspan="2">Build &amp; functionality</td></tr><tr><td>Wix Studio build</td><td style="text-align:right;">Included</td></tr><tr><td>Wix Bookings consultation setup</td><td style="text-align:right;">Included</td></tr><tr><td>Simple property CMS setup</td><td style="text-align:right;">Included</td></tr><tr><td>Outbound property booking links</td><td style="text-align:right;">Included</td></tr><tr class="sec-row"><td colspan="2">Content &amp; optimisation</td></tr><tr><td>Copy structure + copywriting support</td><td style="text-align:right;">Included</td></tr><tr><td>Basic on-page SEO setup</td><td style="text-align:right;">Included</td></tr><tr><td>Mobile optimisation</td><td style="text-align:right;">Included</td></tr><tr class="sec-row"><td colspan="2">Launch &amp; handoff</td></tr><tr><td>QA, launch support, training</td><td style="text-align:right;">Included</td></tr><tr><td>Rounds of revision</td><td style="text-align:right;">Up to 3</td></tr><tr class="total-row"><td>Total project investment</td><td style="text-align:right;">$3,000</td></tr></tbody></table></div></div>
+<div class="label" style="margin-top:32px;margin-bottom:12px;">Payment terms</div>
+<div class="terms-grid"><div class="term-cell"><div class="term-label">Deposit to commence</div><div class="term-val">50% — $1,500</div></div><div class="term-cell"><div class="term-label">Due upon design review</div><div class="term-val">25% — $750</div></div><div class="term-cell"><div class="term-label">Final payment upon final review</div><div class="term-val">25% — $750</div></div><div class="term-cell"><div class="term-label">Quote validity</div><div class="term-val">14 days from issue</div></div></div>
+<div style="margin-top:10px;background:var(--green-bg);border-left:3px solid var(--green);padding:10px 14px;font-size:12px;color:#1A5030;border-radius:0 4px 4px 0;">The project is structured to launch quickly without sacrificing the wider growth plan — one build path, phased delivery, no duplication.</div>
+<hr class="thin-rule">
+<div class="section-div">Return on investment</div>
+<div class="h1" style="margin-bottom:8px;">Investment calculator</div>
+<hr class="accent-rule">
+<p class="body-text" style="margin-bottom:20px;">Enter an estimated monthly revenue return per managed property to model how quickly the $3,000 investment can pay back. This calculator is designed for Premier Stay Management’s owner-acquisition model rather than ecommerce sales.</p>
+<div class="roi-wrap"><div class="roi-header"><div><div class="roi-sub">Live calculator</div><div class="roi-title">Premier Stay — investment case</div></div><span style="font-size:10px;background:rgba(196,68,10,0.3);color:#F5F2EB;padding:4px 10px;border-radius:3px;letter-spacing:0.06em;text-transform:uppercase;">Interactive</span></div><div class="roi-body"><div class="roi-stats"><div class="roi-stat"><div class="roi-stat-num" id="s-monthly">$750</div><div class="roi-stat-lbl">Monthly return / property</div></div><div class="roi-stat"><div class="roi-stat-num" id="s-annual">$9k</div><div class="roi-stat-lbl">Annual return / property</div></div><div class="roi-stat"><div class="roi-stat-num accent">$3,000</div><div class="roi-stat-lbl">Project investment</div></div><div class="roi-stat"><div class="roi-stat-num accent" id="s-pct">33%</div><div class="roi-stat-lbl">% of 1 property year 1</div></div></div><div class="roi-controls"><div class="roi-control-row"><div><div class="roi-ctrl-label">Monthly revenue return per managed property</div><div class="roi-ctrl-sub">Enter your average monthly management revenue from one new property</div></div><input type="range" id="monthly" min="250" max="3000" step="50" value="750"><div class="roi-ctrl-val" id="monthly-out">$750</div></div><div class="roi-control-row"><div><div class="roi-ctrl-label">New properties secured</div><div class="roi-ctrl-sub">Model 1 to 10 properties against the investment</div></div><input type="range" id="properties" min="1" max="10" step="1" value="1"><div class="roi-ctrl-val" id="properties-out">1</div></div><div class="roi-control-row"><div><div class="roi-ctrl-label">Payback horizon</div><div class="roi-ctrl-sub">Used to compare annualised return against project cost</div></div><input type="range" id="months" min="3" max="12" step="1" value="12"><div class="roi-ctrl-val" id="months-out">12 mo</div></div></div><div class="roi-results"><div class="roi-result feat"><div class="roi-result-lbl feat">Payback period</div><div class="roi-result-num feat" id="r-payback">4.0 months</div><div class="roi-result-note feat">to recover the full investment</div></div><div class="roi-result"><div class="roi-result-lbl">Projected revenue in selected horizon</div><div class="roi-result-num green" id="r-revenue">$9,000</div><div class="roi-result-note">Based on selected monthly return × properties × months</div></div><div class="roi-result"><div class="roi-result-lbl">Net return after project cost</div><div class="roi-result-num" id="r-net">$6,000</div><div class="roi-result-note">Projected revenue minus the $3,000 investment</div></div></div><div class="payback-wrap"><div class="payback-hdr"><span>Payback timeline</span><span id="bar-label">4.0 months to break even</span></div><div class="payback-track"><div class="payback-fill" id="payback-bar" style="width:33%;"></div></div></div><div class="roi-breakdown"><div class="roi-brow"><span class="roi-blbl">Months to recover investment</span><span class="roi-bval" id="b-months">4.0 months</span></div><div class="roi-brow"><span class="roi-blbl">Annual revenue from selected property count</span><span class="roi-bval" id="b-annual">$9,000</span></div><div class="roi-brow"><span class="roi-blbl">Investment as % of annual return</span><span class="roi-bval green" id="b-pct">33%</span></div><div class="roi-brow"><span class="roi-blbl">Revenue generated in selected horizon</span><span class="roi-bval" id="b-horizon">$9,000</span></div><div class="roi-brow"><span class="roi-blbl roi-blbl">Estimated net return</span><span class="roi-bval tot" id="b-net">$6,000</span></div></div><div class="insight blue" id="insight-main">At $750/month from one new property, the $3,000 investment is recovered in 4.0 months. Everything beyond that is retained revenue.</div><div class="insight green" id="insight-green">One additional managed property can cover the full project within the first year at typical management revenue levels.</div><div class="insight amber">The real cost is not the website investment itself — it is staying on a site that hides the service offering and makes owner acquisition harder than it needs to be.</div></div></div>
+<hr class="thin-rule">
+<div class="section-div">Next steps</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;"><div><div class="h1" style="margin-bottom:8px;">Statement of work</div><hr class="accent-rule"><p class="body-text" style="margin-bottom:16px;">We would be delighted to work with Vanessa and Premier Stay Management on this project. Each Appear Creative engagement includes a detailed Statement of Work which defines services, deliverables and timelines in full. The SOW acts as the formal agreement between both parties.</p><p class="body-text" style="margin-bottom:20px;">To move forward, the following steps are needed:</p><ul class="sow-list"><li><span class="sow-num">01</span>Confirm agreement to proceed and sign SOW</li><li><span class="sow-num">02</span>Pay 50% deposit ($1,500) to secure start date</li><li><span class="sow-num">03</span>Provide Wix access, domain access, and calendar details</li><li><span class="sow-num">04</span>Share property imagery, testimonials, and brand assets</li><li><span class="sow-num">05</span>Confirm consultation booking preferences and CTA wording</li><li><span class="sow-num">06</span>Begin Phase 01 strategy and landing page rollout</li></ul></div><div style="border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;"><div style="background:var(--surface2);height:280px;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;"><div><div class="label">Kickoff</div><div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;margin-bottom:10px;">From landing page to full site</div><div class="body-text" style="max-width:260px;">One phased build path that starts lean for immediate outreach, then expands into a scalable website for long-term growth.</div></div></div><div style="padding:14px 18px;background:var(--surface);"><div class="label" style="margin-bottom:10px;">Each SOW will include</div><ul class="sow-list"><li><span class="sow-num">01</span>Project overview and commercial goals</li><li><span class="sow-num">02</span>Phase definitions and deliverables</li><li><span class="sow-num">03</span>Revision rounds and approval process</li><li><span class="sow-num">04</span>Estimated timeline and milestones</li><li><span class="sow-num">05</span>Terms and conditions</li></ul></div></div></div>
+<div class="closing"><div class="closing-lbl">Proposal</div><div class="closing-title">Thank <em>you</em></div><div class="closing-div"></div><div class="closing-meta"><strong>Appear Creative</strong><br>Hayden Miller<br>hayden@appearcreative.com<br>+1 202 843 9861</div></div>
+<div class="doc-footer"><span><span class="footer-brand">Appear Creative</span> — Premier Stay Management — Website Design &amp; Development</span><span>Proposal #260408-WEBDS-PREMIERSTAY</span></div>
+</div>
+<script>
+const projectCost = 3000;
+const fmtUSD = v => '$' + Math.round(v).toLocaleString();
+const fmtUSDK = v => '$' + Math.round(v/1000) + 'k';
+function update() {
+  const monthly = parseInt(document.getElementById('monthly').value, 10);
+  const properties = parseInt(document.getElementById('properties').value, 10);
+  const months = parseInt(document.getElementById('months').value, 10);
+  const monthlyTotal = monthly * properties;
+  const annual = monthlyTotal * 12;
+  const horizonRevenue = monthlyTotal * months;
+  const paybackMonths = projectCost / monthlyTotal;
+  const pct = annual > 0 ? (projectCost / annual) * 100 : 0;
+  const net = horizonRevenue - projectCost;
+  document.getElementById('monthly-out').textContent = fmtUSD(monthly);
+  document.getElementById('properties-out').textContent = properties;
+  document.getElementById('months-out').textContent = months + ' mo';
+  document.getElementById('s-monthly').textContent = fmtUSD(monthly);
+  document.getElementById('s-annual').textContent = annual >= 1000 ? fmtUSDK(annual) : fmtUSD(annual);
+  document.getElementById('s-pct').textContent = pct.toFixed(0) + '%';
+  document.getElementById('r-payback').textContent = paybackMonths.toFixed(1) + ' months';
+  document.getElementById('r-revenue').textContent = fmtUSD(horizonRevenue);
+  document.getElementById('r-net').textContent = fmtUSD(net);
+  document.getElementById('bar-label').textContent = paybackMonths.toFixed(1) + ' months to break even';
+  const barWidth = Math.max(8, Math.min(100, (paybackMonths / 12) * 100));
+  document.getElementById('payback-bar').style.width = barWidth + '%';
+  document.getElementById('payback-bar').className = 'payback-fill' + (paybackMonths > 8 ? ' warn' : '');
+  document.getElementById('b-months').textContent = paybackMonths.toFixed(1) + ' months';
+  document.getElementById('b-annual').textContent = fmtUSD(annual);
+  document.getElementById('b-pct').textContent = pct.toFixed(0) + '%';
+  document.getElementById('b-horizon').textContent = fmtUSD(horizonRevenue);
+  document.getElementById('b-net').textContent = fmtUSD(net);
+  document.getElementById('insight-main').textContent = 'At ' + fmtUSD(monthly) + '/month from ' + properties + ' new ' + (properties === 1 ? 'property' : 'properties') + ', the $3,000 investment is recovered in ' + paybackMonths.toFixed(1) + ' months.';
+  document.getElementById('insight-green').textContent = 'Projected revenue over ' + months + ' months is ' + fmtUSD(horizonRevenue) + ', showing how quickly a strong owner-facing site can justify itself once new properties are won.';
+}
+['monthly','properties','months'].forEach(id => document.getElementById(id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>
